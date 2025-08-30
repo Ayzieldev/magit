@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Corporate Wellness Consultation</title>
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/forms.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Book Corporate Wellness Consultation</h2>
+        <div class="form-container">
+            <div class="form-group">
+                <label for="bookingDate">Choose a date</label>
+                <input type="date" id="bookingDate" />
+            </div>
+            <div class="form-group">
+                <label>Choose a time</label>
+                <div class="times-grid" id="timesGrid"></div>
+            </div>
+            <div class="form-group">
+                <button class="btn" id="confirmBtn">Confirm Booking</button>
+                <a class="btn back-btn" href="../index.html">Back</a>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Apply persisted theme from index
+        (function(){
+          const saved = localStorage.getItem('starTheme');
+          if (saved === 'light') document.body.classList.add('light');
+        })();
+        const dateEl = document.getElementById('bookingDate');
+        const today = new Date(); today.setDate(today.getDate() + 1); dateEl.valueAsDate = today;
+        const grid = document.getElementById('timesGrid');
+        const slots = ['09:00 AM', '09:30 AM', '10:00 AM', '10:30 AM', '11:00 AM', '02:00 PM', '02:30 PM', '03:00 PM'];
+        let selected = null;
+        function render() {
+            grid.innerHTML='';
+            slots.forEach(t=>{
+                const d=document.createElement('div'); d.className='time-slot'+(selected===t?' selected':''); d.textContent=t; d.onclick=()=>{selected=t; render();}; grid.appendChild(d);
+            });
+        }
+        render();
+        document.getElementById('confirmBtn').onclick = () => {
+            if(!dateEl.value || !selected){ alert('Please choose a date and time'); return; }
+            const booking = { date: dateEl.value, time: selected };
+            localStorage.setItem('starBooking', JSON.stringify(booking));
+            window.location.href = '../index.html#lead';
+        };
+    </script>
+    <script src="../js/music.js"></script>
+</body>
+</html>
+
+

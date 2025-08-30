@@ -1,0 +1,49 @@
+/* Form styles */
+.form-group {
+    margin-bottom: 12px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #00d4ff;
+    font-weight: bold;
+}
+body.light .form-group label { color: #011f19; font-weight: 800; }
+
+.form-group input, 
+.form-group select {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1.05rem;
+}
+body.light .form-group input,
+body.light .form-group select { background: rgba(255,255,255,0.95); border-color: rgba(1,31,25,0.35); color: #011f19; }
+
+.form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+body.light .form-group input::placeholder { color: rgba(1,31,25,0.6); }
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 100px;
+}
+
+.checkbox-container input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    
+}
+
+.checkbox-container label {
+    margin: 0;
+}

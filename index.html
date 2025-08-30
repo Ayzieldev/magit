@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STAR of Well-Being Assessment</title>
+    <!-- CSS imports -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        (function(){
+            try { emailjs.init({ publicKey: 'fEdOrb5zKyS0JbzSz' }); } catch(e) {}
+        })();
+    </script>
+</head>
+<body>
+    <div class="hero-video" aria-hidden="true">
+        <video autoplay loop muted playsinline>
+            <source src="assets/video/hero.webm" type="video/webm">
+            <source src="assets/video/hero.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="topbar">
+        <div class="theme-slider-container">
+            <span class="theme-label theme-dark-icon">🌙</span>
+            <label class="theme-switch">
+                <input type="checkbox" id="themeToggle">
+                <span class="slider round"></span>
+            </label>
+            <span class="theme-label theme-light-icon">☀️</span>
+        </div>
+    </div>
+    <div class="container">
+        <!-- Landing Screen -->
+        <div class="screen active" id="landing">
+            <div class="landing-header">
+                <h1 style="font-size: 3rem; margin-bottom: 1.5rem;">Rate Your Well-Being in Just 3 Minutes</h1>
+                <p style="font-size: 1.5rem; margin-bottom: 2.5rem;">Discover your unique STAR profile — and learn which areas of your life are thriving, and which could use a boost.</p>
+            </div>
+            <button class="btn" onclick="startAssessment()">Take the Assessment</button>
+        </div>
+
+        <!-- Assessment Screens -->
+        <div class="screen assessment-screen" id="assessment">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <h2 id="attributeTitle"></h2>
+            <p class="attribute-description" id="attributeDescription"></p>
+            
+            <div class="rating-container" id="ratingContainer">
+                <!-- Rating options will be inserted here -->
+            </div>
+            <div class="slider-wrap" aria-live="polite">
+                <label for="starSlider" class="sr-only">Rate this attribute from 1 to 4 stars</label>
+                <input id="starSlider" type="range" min="1" max="4" value="1" step="1" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-label="Star rating" />
+                <div id="sliderStars" aria-hidden="true">⭐</div>
+            </div>
+            
+            <div>
+                <button class="btn back-btn" onclick="goBack()">Back</button>
+                <button class="btn" id="nextBtn" onclick="nextAttribute()" disabled>Next</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="screen" id="results">
+            <h2>Your STAR of Well-Being Profile</h2>
+            <div class="chart-container">
+                <svg class="radar-chart" id="radarChart"></svg>
+            </div>
+            <div class="chart-style-toggle theme-slider-container" style="justify-content:center; margin-top:10px;">
+                <span class="theme-label">Outline</span>
+                <label class="theme-switch">
+                    <input type="checkbox" id="chartStyleToggle">
+                    <span class="slider round"></span>
+                </label>
+                <span class="theme-label">Filled</span>
+            </div>
+            <div class="results-summary">
+                <h3>Your Well-Being Scores</h3>
+                <div class="score-grid" id="scoreGrid"></div>
+            </div>
+            <button class="btn" id="downloadBtn" onclick="generateResultsPdf()">Download PDF</button>
+            <button class="btn" id="leadBtn" onclick="showLeadForm()">Get Your Detailed Report</button>
+        </div>
+
+        <!-- Lead Capture Form -->
+        <div class="screen" id="leadForm">
+            <h2>Get Your Personalized STAR Report</h2>
+            <div class="form-container">
+                <form id="contactForm">image.png
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Company</label>
+                        <input type="text" id="company" name="company" placeholder="Enter your company name">
+                    </div>
+                    <div class="form-group">
+                        <label for="position">Position</label>
+                        <input type="text" id="position" name="position" placeholder="Enter your position">
+                    </div>
+                    <div class="form-group">
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="consent" name="consent" required>
+                            <label for="consent">I consent to receiving my personalized STAR report and wellness information</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Send My Report</button>
+                </form>
+                <div style="margin-top:10px; opacity:.85; font-size:.9rem">Submitting will generate a PDF via backend and email flow (placeholder).</div>
+            </div>
+        </div>
+
+        <!-- Thank You Screen -->
+        <div class="screen" id="thankYou">
+            <h2 style="font-size:2rem; margin-bottom:1rem;">Thank You!</h2>
+            <p style="margin-bottom:1rem;">Your personalized STAR report has been sent to your email. Check your inbox in a few minutes.</p>
+            <p style="margin-bottom:2rem;">Ready to transform your well-being? Our team will be in touch with next steps.</p>
+            <div class="cta-row">
+                <button class="btn" onclick="startAssessment()">Re‑assess (Retake the Quiz)</button>
+                <a class="btn" href="https://magiteque.com" target="_blank" rel="noopener">Go to Magiteque</a>
+                <a class="btn" href="https://magiteque.com/partners" target="_blank" rel="noopener">Go to Magiteque Partners</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Libraries for PDF export -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <!-- JavaScript imports -->
+    <script type="module" src="js/main.js"></script>
+    <script src="js/music.js"></script>
+</body>
+</html>

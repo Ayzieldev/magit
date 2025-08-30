@@ -1,0 +1,314 @@
+/* Component styles */
+.btn {
+    background: linear-gradient(45deg, #00d4ff, #90e0ef);
+    border: none;
+    padding: 18px 36px;
+    border-radius: 30px;
+    color: #1a1a2e;
+    font-size: 1.25rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 12px;
+}
+
+body.light .btn { 
+    background: #65cfba; 
+    color: #011f19; 
+}
+
+body.light .btn:hover { box-shadow: 0 10px 20px rgba(1,31,25,0.18); }
+
+.theme-toggle { padding: 8px 14px; border-radius: 10px; }
+body.light .theme-toggle { background: rgba(255,255,255,0.85); color: #011f19; }
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 212, 255, 0.3);
+}
+
+/* Micro-animations */
+@keyframes idlePulse {
+    0% { transform: translateY(0); box-shadow: 0 0 0 rgba(0,114,178,0); }
+    50% { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,114,178,0.18); }
+    100% { transform: translateY(0); box-shadow: 0 0 0 rgba(0,114,178,0); }
+}
+
+@keyframes selectionPop {
+    0% { transform: scale(1); }
+    60% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+}
+
+.back-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+body.light .back-btn {
+    background: rgba(1, 31, 25, 0.06);
+    color: #011f19;
+    border-color: rgba(1,31,25,0.25);
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Light mode button variant inside forms */
+body.light #leadForm .btn { 
+    background: #65cfba; 
+    color: #011f19; 
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(45deg, #00d4ff, #90e0ef);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+body.light .progress-bar { background: rgba(1,31,25,0.2); }
+body.light .progress-fill { 
+    background: #65cfba; 
+}
+
+/* Place the assessment level bar near the very top and make it thicker */
+.assessment-screen .progress-bar {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92vw, 800px);
+    height: 15px;
+    margin: 0;
+    z-index: 5;
+    animation: progressBarFadeIn 3s ease-in;
+}
+
+@keyframes progressBarFadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.slider-wrap { margin-top: 10px; display:flex; align-items:center; gap:12px; justify-content:center; margin-bottom: 10px;}
+.slider-wrap input[type=range] { width: 280px; }
+.slider-wrap #sliderStars { min-width: 72px; text-align:left; }
+
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+/* Booking time slots */
+.times-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(120px, 1fr));
+    gap: 12px;
+}
+.time-slot {
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.12);
+    cursor: pointer;
+    text-align: center;
+}
+.time-slot.selected { border-color: #00d4ff; background: rgba(0,212,255,0.2); }
+body.light .time-slot { background: rgba(255,255,255,0.9); border-color: rgba(1,31,25,0.25); color: #011f19; }
+body.light .time-slot.selected { border-color: #65cfba; background: rgba(101,207,186,0.2); }
+
+/* Thank-you CTAs layout */
+.cta-row { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+
+.rating-option {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    animation: idlePulse 6s ease-in-out infinite;
+}
+
+body.light .rating-option { background: rgba(255,255,255,0.9); border-color: rgba(1,31,25,0.12); }
+
+.rating-option:hover {
+    border-color: #00d4ff;
+    transform: translateY(-5px);
+}
+
+.rating-option.selected {
+    border-color: #00d4ff;
+    background: rgba(0, 212, 255, 0.2);
+    animation: selectionPop 300ms ease-out;
+}
+
+body.light .rating-option.selected { border-color: #65cfba; background: rgba(101, 207, 186, 0.25); }
+
+/* Stars and labels */
+.stars { color: #f5c300; }
+body.light .stars { color: #f5c300; }
+.rating-label { color: inherit; font-weight: 600; }
+/* Keep labels dark in light mode for contrast */
+body.light .rating-label { color: #011f19; text-shadow: none; }
+
+/* Theme Slider */
+.theme-slider-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.theme-label {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.9rem;
+}
+
+body.light .theme-label {
+    color: rgba(1,31,25,0.7);
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255,255,255,0.2);
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background-color: #65cfba;
+}
+
+body.light .slider {
+    background-color: rgba(1,31,25,0.2);
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* Theme Slider Icons */
+.theme-label {
+    font-size: 1.2rem;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+.theme-dark-icon {
+    margin-right: 10px;
+}
+
+.theme-light-icon {
+    margin-left: 10px;
+}
+
+body.light .theme-dark-icon {
+    opacity: 0.4;
+}
+
+body.light .theme-light-icon {
+    opacity: 1;
+}
+
+body:not(.light) .theme-dark-icon {
+    opacity: 1;
+}
+
+body:not(.light) .theme-light-icon {
+    opacity: 0.4;
+}
+
+/* Background Music Controller */
+.music-controller {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.12);
+    border: 2px solid rgba(255,255,255,0.25);
+    backdrop-filter: blur(10px);
+    z-index: 50;
+}
+
+body.light .music-controller {
+    background: rgba(255,255,255,0.9);
+    border-color: rgba(1,31,25,0.2);
+}
+
+.music-btn {
+    appearance: none;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 10px;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    color: #fff;
+    background: rgba(255,255,255,0.18);
+    border: 2px solid rgba(255,255,255,0.25);
+    transition: transform .2s ease, background .2s ease;
+}
+
+.music-btn:hover { transform: translateY(-1px); }
+
+body.light .music-btn {
+    color: #011f19;
+    background: rgba(1,31,25,0.06);
+    border-color: rgba(1,31,25,0.2);
+}
+
+.music-volume { width: 110px; }

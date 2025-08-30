@@ -1,0 +1,64 @@
+templateid:template_basw2me
+serviceid:service_ejxuv7g
+
+
+emailconnected: Connected as ayziel00000@gmail.com
+
+
+somemeial 
+
+mail History
+All history
+All templates
+All services
+include:
+Search in template parameters
+
+Created
+Result
+Service
+Template
+Resends
+
+8/28/2025, 5:46:32 AM
+Service Error
+Gmail
+--
+--
+Request details
+History ID:
+email_RRTmoAD8lFbZf5MNoYa7zBIE
+Error Description:
+Gmail_API: Invalid grant. Please reconnect your Gmail account
+Provider ID:
+Gmail_API
+Send Process Time:
+0.055s
+Service ID:
+service_ejxuv7g
+Original Service ID:
+service_ejxuv7g
+Template ID:
+__ejs-test-mail-service__
+Attachments:
+[]
+Updated:
+8/28/2025, 5:46:32 AM
+
+Hello
+
+You got a new message from {{to_name}}:
+
+Subject: {{from_name}}
+
+{{message}}
+
+My Email is {{email}}
+
+Best wishes,
+EmailJS team
+
+New message from {{from_name}}
+
+publickey: fEdOrb5zKyS0JbzSz
+private key: T7_Y7Ee0utcCVExiwcozf
